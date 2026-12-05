@@ -1,0 +1,13 @@
+# Lean
+lean/.lake/
+
+# Python
+experiments/.venv/
+experiments/figs/
+__pycache__/
+
+# LaTeX
+figures/build/
+
+.DS_Store
+.export-manifest

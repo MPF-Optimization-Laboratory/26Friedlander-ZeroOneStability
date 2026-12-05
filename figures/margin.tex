@@ -1,0 +1,90 @@
+% Figure 4.1.
+% (a) fig7_bases.csv: survival of 2 B_n dist_inf at n = 8 for seven base costs, and
+%     the lower bound (3.9).  End labels spread by fig_anchors.py.
+% (b) fig7_floor_steps.csv, fig7_floor_bands.csv: survival of 2 EY_n dist_inf at
+%     Cbar = 0 for n = 4, 16, 64, 200, with bootstrap bands, lower envelopes and the
+%     limit law e^{-x}.
+% Columns of fig7_bases.csv by index: 0 x, 1 bound, 2 additive, 3-5 planted 0.5, 1,
+% 2, 6 anti-planted, 7-8 dense x1, x3.
+\newcommand{\marginbase}[3]{% #1 column index, #2 style, #3 anchor suffix and label
+  \addplot[#2] table[x index=0, y index=#1] {\figdata/fig7_bases.csv};}
+\newcommand{\marginlabel}[3]{% #1 anchor suffix, #2 colour, #3 label
+  \draw[leader, #2] (axis cs:\anchorXmax,\csname anchorEnd#1\endcsname)
+    -- (axis cs:\anchorXmax+0.45,\csname anchor\figlabelset#1\endcsname);
+  \node[anchor=west, inner sep=0pt, font=\figfont]
+    at (axis cs:\anchorXmax+0.55,\csname anchor\figlabelset#1\endcsname) {#3};}
+\newcommand{\marginfloor}[3]{% #1 n, #2 colour, #3 dash
+  \addplot[name path=lo#1, draw=none, forget plot,
+      restrict expr to domain={\thisrow{n}}{#1:#1}]
+    table[x=x, y=lo] {\figdata/fig7_floor_bands.csv};
+  \addplot[name path=hi#1, draw=none, forget plot,
+      restrict expr to domain={\thisrow{n}}{#1:#1}]
+    table[x=x, y=hi] {\figdata/fig7_floor_bands.csv};
+  \addplot[#2, fill opacity=0.22, draw=none, forget plot] fill between[of=lo#1 and hi#1];
+  \addplot[#2, line width=1pt, #3, const plot,
+      restrict expr to domain={\thisrow{n}}{#1:#1}]
+    table[x=x, y=S] {\figdata/fig7_floor_steps.csv};
+  \addlegendentry{$n = #1$}
+  \addplot[#2, line width=0.8pt, dotted, forget plot,
+      restrict expr to domain={\thisrow{n}}{#1:#1}]
+    table[x=x, y=env] {\figdata/fig7_floor_bands.csv};}
+\begin{tikzpicture}[font=\figfont, baseline=(current axis.south)]
+  \begin{axis}[
+      paper axis,
+      width=4.9cm, height=4.6cm,
+      xmin=0, xmax=6, xtick={0,2,4,6},
+      ymode=log, ymin=1e-3, ymax=1.1,
+      xlabel={$x$}, ylabel={$\PP\bigl[\rinf(C) \ge \frac{x}{2 B_n}\bigr]$},
+    ]
+    \marginbase{2}{black, line width=1.6pt}{}
+    \marginbase{3}{okorange, line width=1pt, dash pattern=on 2.2pt off 1.1pt}{}
+    \marginbase{4}{okvermillion, line width=1pt, dash pattern=on 5.5pt off 2.2pt}{}
+    \marginbase{5}{okblue, line width=1pt,
+      dash pattern=on 6.6pt off 2.2pt on 1.1pt off 2.2pt}{}
+    \marginbase{6}{black!45, line width=1pt, dash pattern=on 1.1pt off 1.1pt}{}
+    \marginbase{7}{black!62, line width=1pt,
+      dash pattern=on 3.3pt off 1.1pt on 1.1pt off 1.1pt}{}
+    \marginbase{8}{black!80, line width=1pt, dash pattern=on 8.8pt off 2.2pt}{}
+    \addplot[black, line width=1.2pt, dash pattern=on 4pt off 2pt]
+      table[x index=0, y index=1] {\figdata/fig7_bases.csv};
+    \draw[leader] (axis cs:\anchorBoundX,\anchorBoundY) -- (axis cs:3.6,0.0022);
+    \node[anchor=east, inner sep=1pt] at (axis cs:3.4,0.0016) {\figboundlabel};
+    \marginlabel{Add}{black}{\figbaselabel}
+    \marginlabel{PrefA}{okorange}{diag.\ pref.\ 0.5}
+    \marginlabel{PrefB}{okvermillion}{diag.\ pref.\ 1}
+    \marginlabel{PrefC}{okblue}{diag.\ pref.\ 2}
+    \marginlabel{Pen}{black!45}{diag.\ penalty}
+    \marginlabel{DenseA}{black!62}{dense $\times 1$}
+    \marginlabel{DenseB}{black!80}{dense $\times 3$}
+  \end{axis}
+  \node[anchor=north] at ([yshift=-2pt]current axis.below south)
+    {(a) Various base costs, $n = 8$};
+\end{tikzpicture}%
+\hspace{\figpanelsep}%
+\begin{tikzpicture}[font=\figfont, baseline=(current axis.south)]
+  \begin{axis}[
+      paper axis,
+      width=5.6cm, height=4.6cm,
+      xmin=0, xmax=5,
+      ymode=log, ymin=1e-2, ymax=1.05,
+      xlabel={$x$}, ylabel={$\PP\bigl[\rinf(C) \ge \frac{x}{2 \hat{\EE} Y_n}\bigr]$},
+      legend pos=south west,
+      legend style={draw=none, fill=none, font=\figfont, row sep=-1pt},
+      legend cell align=left,
+    ]
+    \marginfloor{4}{okorange}{solid}
+    \marginfloor{16}{oksky}{dash pattern=on 5pt off 2pt}
+    \marginfloor{64}{okgreen}{dash pattern=on 2pt off 1pt}
+    \marginfloor{200}{okblue}{dash pattern=on 5pt off 1pt on 1pt off 1pt}
+    \addplot[black, line width=1.2pt, dash pattern=on 4pt off 2pt, domain=0:5,
+      samples=101] {exp(-x)};
+    \addlegendentry{\figupperlabel}
+    % No legend entry for the dotted curves when \figlowerlabel is empty.
+    \if\relax\detokenize\expandafter{\figlowerlabel}\relax\else
+      \addlegendimage{gray, line width=0.8pt, dotted}
+      \addlegendentry{\figlowerlabel}
+    \fi
+  \end{axis}
+  \node[anchor=north] at ([yshift=-2pt]current axis.below south)
+    {(b) \figbasetitle};
+\end{tikzpicture}

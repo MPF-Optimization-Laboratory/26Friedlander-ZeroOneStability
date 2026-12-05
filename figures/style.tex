@@ -1,0 +1,63 @@
+% Shared pgfplots style for the paper's figures Figure 3.1, Figure 4.1 and
+% Figure 5.1.  The preamble (figures.tex in this folder) loads pgfplots
+% (compat 1.18) with the fillbetween library and defines \figdir, the path from the
+% build directory to this folder, and \input's this file.  The figures plot the CSVs in data/
+% and compute nothing; data-dependent annotation points come from data/anchors.tex.
+% data/ holds the files that ../experiments/ writes (anchors.tex by
+% fig_anchors.py); `make -C ../experiments` refreshes it.
+\providecommand{\figdata}{data}
+% Text size of Figure 4.1 and Figure 5.1, and the space between the panels of
+% Figure 4.1; a paper may define these before \input'ing this file.
+\providecommand{\figfont}{\scriptsize}
+\providecommand{\figpanelsep}{1.1cm}
+% Name of the base costs with equal vertex costs in Figure 4.1: the curve label
+% in panel (a) and the title of panel (b).
+\providecommand{\figbaselabel}{additive}
+% End-label heights of Figure 4.1(a) in anchors.tex: Lab suits \scriptsize labels,
+% LabWide suits \footnotesize ones.
+\providecommand{\figlabelset}{Lab}
+\providecommand{\figbasetitle}{Additive base costs}
+% Legend entries for the dotted curves and the curve e^{-x} of Figure 4.1(b),
+% and the label of the dashed curve of Figure 4.1(a).  An empty \figlowerlabel
+% omits the legend entry for the dotted curves.
+\providecommand{\figlowerlabel}{lower envelope}
+\providecommand{\figupperlabel}{$e^{-x}$}
+\providecommand{\figboundlabel}{bound}
+\input{\figdata/anchors.tex}
+
+\definecolor{simblue}{HTML}{0072B2}
+\definecolor{okorange}{HTML}{E69F00}
+\definecolor{oksky}{HTML}{56B4E9}
+\definecolor{okgreen}{HTML}{009E73}
+\definecolor{okblue}{HTML}{0072B2}
+\definecolor{okvermillion}{HTML}{D55E00}
+
+\pgfplotsset{
+  paper axis/.style={
+    scale only axis,
+    axis x line*=bottom,
+    axis y line*=left,
+    axis line style={line width=0.5pt, -},
+    every tick/.style={black, line width=0.5pt},
+    tick align=outside,
+    major tick length=2.5pt,
+    xminorticks=false,
+    yminorticks=false,
+    enlargelimits=false,
+    clip mode=individual,
+    table/col sep=comma,
+    every tick label/.append style={inner sep=1pt},
+    % Below the tick labels; pgfplots' default overlaps them with outside ticks.
+    xlabel style={at={(axis description cs:0.5,0)}, anchor=north, yshift=-1.5em,
+      inner sep=1pt},
+    ylabel style={inner sep=0pt},
+    ylabel shift=1pt,
+  },
+  naxis/.style={
+    xmin=3.6, xmax=230,
+    xtick={4,8,16,32,64,128,200},
+    xticklabels={4,8,16,32,64,128,200},
+    xlabel={$n$},
+  },
+}
+\tikzset{leader/.style={line width=0.6pt}}

@@ -1,0 +1,29 @@
+{
+  "title": "Smoothed analysis of stability radii over 0/1 polytopes: Lean formalization and figure code",
+  "upload_type": "software",
+  "description": "Companion to the paper <em>Smoothed analysis of stability radii over 0/1 polytopes</em> by Michael P. Friedlander: a Lean 4 and Mathlib formalization of the paper's numbered statements, and the code and data that produce its figures. Code is released under Apache-2.0; text, figures and data under CC BY 4.0.",
+  "creators": [
+    {
+      "name": "Friedlander, Michael P.",
+      "affiliation": "University of British Columbia",
+      "orcid": "0000-0003-0222-5222"
+    }
+  ],
+  "license": "Apache-2.0",
+  "version": "1.0.0",
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2611.01584",
+      "relation": "isSupplementTo",
+      "scheme": "arxiv"
+    }
+  ],
+  "keywords": [
+    "0/1 polytope",
+    "assignment problem",
+    "stability radius",
+    "smoothed analysis",
+    "Lean 4",
+    "Mathlib"
+  ]
+}

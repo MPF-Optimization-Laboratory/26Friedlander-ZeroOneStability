@@ -1,0 +1,125 @@
+% Figure 2.1: the circumsphere geometry of (2.1) for
+% V = {e1, e2, e3} in {0,1}^3.  Here aff V = {x : x1 + x2 + x3 = 1}, L-perp =
+% span(1), z = (1/3)1 and rho^2 = d/4 - ||1/2 1 - z||^2 = 2/3.  Needs the
+% colors okblue and okvermillion from style.tex.  The
+% coordinate axes frame the picture (chosen over the unit cube).
+%
+% Perspective view: azimuth \az, elevation \el; screen basis ex = (-sin az,
+% cos az, 0), ey = (-sin el cos az, -sin el sin az, cos el).  The eye is on
+% the side x1 + x2 + x3 > 1, at distance \acD from z along the view direction
+% (cos el cos az, cos el sin az, sin el).  A point p at depth
+% dep(p) = <p - z, view direction> is drawn at its orthographic position
+% relative to z, scaled by \acD/(\acD - dep(p)); z stays at the origin of the
+% screen.  \pt{name}{x1}{x2}{x3} names the image of the point (x1, x2, x3).
+%
+% An orthographic line drawing is unchanged by depth reversal, which left the
+% tilt of aff V ambiguous.  Hence the perspective view; these cues fix the tilt as well:
+%  - aff V is an opaque slab whose thickness shows on the two edges at its
+%    nearest corner (1.1, -0.714, 0.614), at screen left;
+%  - its fill darkens toward the viewer (depth grows toward lower left on
+%    screen) and its near edges are heavier than its far ones;
+%  - what lies behind aff V (the origin, the axes up to e1, e2, e3, the tail
+%    of z + L-perp) is drawn over it, dashed and pale;
+%  - what lies in front is solid, with a white casing where it crosses other
+%    strokes.
+% The depth cues are carried by lightness and dashing, not hue.  A cast
+% shadow of the triangle e1, z, 1/2 1 was tried and read as a stray wedge.
+\usetikzlibrary{arrows.meta}
+\begingroup
+\def\acD{6}\def\az{-16}\def\el{27}
+\def\pt#1#2#3#4{\coordinate (#1) at ({acx(#2,#3,#4)},{acy(#2,#3,#4)});}
+\tikzset{
+  % Behind aff V: dashed and pale.
+  ac/behind/.style={okblue!35!black!42, line width=0.45pt,
+    dash pattern=on 2pt off 1.5pt},
+  ac/axis/.style={black!75, line width=0.5pt},
+  % White casing under a stroke in front of aff V; it starts clear of the
+  % stroke's foot.
+  ac/case/.style={preaction={draw, white, line width=#1, -, solid, shorten <=5pt}},
+  ac/dot/.style={circle, fill=black, inner sep=0pt, minimum size=3pt},
+  ac/lab/.style={inner sep=2.5pt, font=\small}}
+\begin{tikzpicture}[scale=3.6,
+    declare function={
+      acdep(\x,\y,\z) = cos(\el)*cos(\az)*(\x-1/3) + cos(\el)*sin(\az)*(\y-1/3)
+        + sin(\el)*(\z-1/3);
+      acs(\x,\y,\z) = \acD/(\acD - acdep(\x,\y,\z));
+      acx(\x,\y,\z) = acs(\x,\y,\z)*(-sin(\az)*(\x-1/3) + cos(\az)*(\y-1/3));
+      acy(\x,\y,\z) = acs(\x,\y,\z)*(-sin(\el)*cos(\az)*(\x-1/3)
+        - sin(\el)*sin(\az)*(\y-1/3) + cos(\el)*(\z-1/3));
+    }]
+  \pt{O}{0}{0}{0} \pt{Z}{1/3}{1/3}{1/3} \pt{H}{0.5}{0.5}{0.5}
+  \pt{E1}{1}{0}{0} \pt{E2}{0}{1}{0} \pt{E3}{0}{0}{1}
+  \pt{X1}{1.8}{0}{0} \pt{X2}{0}{1.45}{0} \pt{X3}{0}{0}{1.3}
+  \pt{Lb}{-0.18}{-0.18}{-0.18} \pt{Lf}{1.1}{1.1}{1.1}
+  \pt{R1}{0.3893}{0.3053}{0.3053} \pt{R2}{0.4290}{0.3450}{0.3450}
+  \pt{R3}{0.3730}{0.3730}{0.3730}
+  \pt{Lrho}{0.5333}{0.2333}{0.2333} \pt{Lhyp}{0.64}{0.36}{0.36}
+  \pt{Laff}{1}{0.4464}{-0.4464} \pt{LP}{0.33}{0.11}{0.56}
+  % A patch of aff V: z + s a + t b with |s|, |t| <= 1.15 rho, where
+  % a = (e1 - z)/rho and b = (e2 - e3)/sqrt 2.  B is the nearest corner and D
+  % the farthest; the primed points are shifted by -\dl 1, behind aff V.
+  \pt{A}{1.1}{0.6140}{-0.7140}
+  \pt{B}{1.1}{-0.7140}{0.6140}
+  \pt{C}{-0.4333}{0.0527}{1.3806}
+  \pt{D}{-0.4333}{1.3806}{0.0527}
+  \def\dl{0.026}
+  \pt{Ap}{1.1-\dl}{0.6140-\dl}{-0.7140-\dl}
+  \pt{Bp}{1.1-\dl}{-0.7140-\dl}{0.6140-\dl}
+  \pt{Cp}{-0.4333-\dl}{0.0527-\dl}{1.3806-\dl}
+  % Slab edge on the two near sides.
+  \fill[okblue!55!black!70] (B) -- (A) -- (Ap) -- (Bp) -- cycle;
+  \fill[okblue!45!black!45] (B) -- (C) -- (Cp) -- (Bp) -- cycle;
+  % Patch: darker near (lower left), paler far (upper right).
+  \shade[left color=okblue!30, right color=okblue!5, shading angle=115]
+    (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[okblue!75, line width=0.6pt, line join=round] (A) -- (B) -- (C);
+  \draw[okblue!35, line width=0.25pt, line join=round] (C) -- (D) -- (A);
+  % P = conv V.
+  \fill[okblue!38] (E1) -- (E2) -- (E3) -- cycle;
+  % Behind aff V, seen through it: dashed and pale, painted under the
+  % outline of P and the circle.  The tail of z + L-perp has longer dashes
+  % than the axes, which tells them apart without color.
+  \draw[ac/behind] (O) -- (E1)  (O) -- (E2) (O) -- (E3);
+  \draw[okvermillion!70, line width=0.8pt, dash pattern=on 4pt off 2pt]
+    (Lb) -- (Z);
+  \node[ac/dot, fill=okblue!35!black!55, minimum size=2.6pt] at (O) {};
+  \node[ac/lab, anchor=north east, text=okblue!35!black!75] at (O) {$0$};
+  \draw[okblue, line width=0.8pt, line join=round] (E1) -- (E2) -- (E3) -- cycle;
+  % The circle of radius rho about z in aff V, through every vertex:
+  % z + cos t (e1 - z) + sin t (rho/sqrt 2)(e2 - e3), rho/sqrt 2 = 1/sqrt 3.
+  \draw[okblue, line width=0.4pt]
+    plot[domain=0:360, samples=121, variable=\t]
+      ({acx(1/3 + 2/3*cos(\t), 1/3 - 1/3*cos(\t) + 0.57735*sin(\t),
+            1/3 - 1/3*cos(\t) - 0.57735*sin(\t))},
+       {acy(1/3 + 2/3*cos(\t), 1/3 - 1/3*cos(\t) + 0.57735*sin(\t),
+            1/3 - 1/3*cos(\t) - 0.57735*sin(\t))});
+  % In front of aff V: the axes beyond e1, e2, e3.  The x1 axis points nearly
+  % at the viewer; perspective lengthens it on screen, so it stops at 1.8.
+  \draw[ac/axis, ac/case=2pt, -{Stealth[length=4pt]}] (E1) -- (X1)
+    node[ac/lab, anchor=north east, text=black] {$x_1$};
+  \draw[ac/axis, ac/case=2pt, -{Stealth[length=4pt]}] (E2) -- (X2)
+    node[ac/lab, anchor=west, text=black] {$x_2$};
+  \draw[ac/axis, ac/case=2pt, -{Stealth[length=4pt]}] (E3) -- (X3)
+    node[ac/lab, anchor=north west, text=black] {$x_3$};
+  \draw[okvermillion, ac/case=2pt, line width=0.9pt] (Z) -- (Lf);
+  % The right triangle e1, z, 1/2 1, with the right angle at z.
+  \draw[line width=0.7pt] (E1) -- (Z);
+  \draw[line width=0.5pt, dash pattern=on 2pt off 1.5pt] (E1) -- (H);
+  \draw[line width=0.4pt] (R1) -- (R2)
+    -- (R3);
+  \foreach \p in {Z, H, E1, E2, E3}
+    \node[ac/dot] at (\p) {};
+  \node[ac/lab, anchor=south east] at (Z) {$z$};
+  % Nudged southwest, off the edge e2 e3.
+  \node[ac/lab, anchor=south east, xshift=-4pt, yshift=-1pt] at (H) {$\half\ones$};
+  % Right of e1, clear of the slab edge and the x1 axis.
+  \node[ac/lab, anchor=west, xshift=2pt, yshift=-3.5pt] at (E1) {$e_1$};
+  \node[ac/lab, anchor=north west] at (E2) {$e_2$};
+  \node[ac/lab, anchor=south east] at (E3) {$e_3$};
+  \node[ac/lab, anchor=east] at (Lrho) {$\rho$};
+  \node[ac/lab, anchor=west, xshift=1pt] at (Lhyp) {$\sqrt{d}/2$};
+  \node[ac/lab, anchor=south, text=okvermillion] at (Lf) {$z + \Lperp$};
+  \node[ac/lab, text=okblue, xshift=5pt, yshift=6pt] at (Laff) {$\aff V$};
+  \node[ac/lab, text=okblue!80!black] at (LP) {$P$};
+\end{tikzpicture}%
+\endgroup

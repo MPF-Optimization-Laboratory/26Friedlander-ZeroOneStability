@@ -1,0 +1,25 @@
+name = "StabilityRadius"
+version = "0.1.0"
+keywords = ["math"]
+allowNonModules = true
+defaultTargets = ["StabilityRadius", "Audit"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+linter.unusedSectionVars = false
+linter.style.header = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0-rc2"
+
+[[lean_lib]]
+name = "StabilityRadius"
+
+[[lean_lib]]
+name = "Audit"
+roots = ["Audit"]

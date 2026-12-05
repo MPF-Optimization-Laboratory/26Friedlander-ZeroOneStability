@@ -1,0 +1,17 @@
+name: Lean
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Installs the toolchain named in lean/lean-toolchain, fetches Mathlib's
+      # compiled files, and runs `lake build` (which also builds Audit.lean).
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean

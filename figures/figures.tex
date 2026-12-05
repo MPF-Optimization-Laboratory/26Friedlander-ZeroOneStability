@@ -1,0 +1,52 @@
+% The paper's figures, one per page, cropped to their content.
+% Each figure sits in a box so that side-by-side panels stay on one line.
+% Build with `make` (latexmk into build/).  The macros below are the ones the
+% paper's preamble defines for these sources.
+\documentclass[11pt]{article}
+% A wide page, so that no figure overfills the line; preview crops it.
+\usepackage[paperwidth=50cm,paperheight=40cm,margin=1cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween}
+\usepackage[active,tightpage]{preview}
+\newenvironment{figpage}{}{}
+\PreviewEnvironment{figpage}
+\setlength{\PreviewBorder}{6pt}
+
+% Notation used in the labels.
+\newcommand{\half}{\tfrac{1}{2}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\ones}{\mathbf{1}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\aff}{aff}
+\newcommand{\Cbar}{\bar{C}}
+\newcommand{\rinf}{\dist_{\infty}}
+\newcommand{\Lperp}{L^{\perp}}
+
+% Cross-references and citations that the figures print: refs.tex records
+% their text as typeset in the paper.
+\newcommand{\cref}[1]{\csname figref@#1\endcsname}
+\newcommand{\citep}[1]{\csname figcite@#1\endcsname}
+\input{refs.tex}
+
+% Figure settings, as in the paper.
+\newcommand{\figdata}{data}
+\newcommand{\figfont}{\footnotesize}
+\newcommand{\figpanelsep}{0.5cm}
+\newcommand{\figbaselabel}{neutral}
+\newcommand{\figlabelset}{LabWide}
+\newcommand{\figbasetitle}{Neutral base costs}
+\newcommand{\figlowerlabel}{}
+\newcommand{\figupperlabel}{upper bound}
+\newcommand{\figboundlabel}{lower bound}
+\input{style.tex}
+
+\begin{document}
+\begin{figpage}\mbox{\input{affine-center.tex}}\end{figpage}
+\begin{figpage}\mbox{\input{tolerance.tex}}\end{figpage}
+\begin{figpage}\mbox{\input{margin.tex}}\end{figpage}
+\begin{figpage}\mbox{\input{gap.tex}}\end{figpage}
+\end{document}

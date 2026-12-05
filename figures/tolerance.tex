@@ -1,0 +1,29 @@
+% Figure 3.1.  Curves (fig6_curves.csv): the guarantee rbar_eps(n, 1) of
+% Corollary 3.4 and the radius from (1.5), at eps = 0.05.
+% Band (fig6_band.csv): 5th-95th percentiles of the simulated radius at Cbar = 0.
+\begin{tikzpicture}[font=\footnotesize]
+  \begin{axis}[
+      paper axis, naxis, xmode=log,
+      width=8cm, height=5.6cm,
+      ymode=log, ymin=2.5e-9, ymax=0.6,
+      ytick={1e-8,1e-7,1e-6,1e-5,1e-4,1e-3,1e-2,1e-1},
+      ylabel={stability radius $\rinf$},
+    ]
+    \addplot[name path=lo, draw=none, forget plot]
+      table[x=n, y=q05] {\figdata/fig6_band.csv};
+    \addplot[name path=hi, draw=none, forget plot]
+      table[x=n, y=q95] {\figdata/fig6_band.csv};
+    \addplot[simblue, fill opacity=0.25, draw=none, forget plot]
+      fill between[of=lo and hi];
+    \addplot[black, line width=1.4pt]
+      table[x=n, y=guarantee] {\figdata/fig6_curves.csv};
+    \addplot[black, line width=1pt, dash pattern=on 4pt off 2pt]
+      table[x=n, y=bv] {\figdata/fig6_curves.csv};
+    \draw[leader, simblue] (axis cs:32,\anchorTolSimY) -- (rel axis cs:0.55,0.88);
+    \node[simblue] at (rel axis cs:0.55,0.93) {simulated, $\Cbar = 0$};
+    \draw[leader] (axis cs:48,\anchorTolGuarY) -- (rel axis cs:0.60,0.45);
+    \node at (rel axis cs:0.72,0.40) {guarantee (\cref{cor:fixed-confidence})};
+    \draw[leader] (axis cs:32,\anchorTolBvY) -- (rel axis cs:0.30,0.21);
+    \node at (rel axis cs:0.30,0.16) {via Beier--V\"ocking \citep{BeierVocking2006}};
+  \end{axis}
+\end{tikzpicture}

@@ -1,0 +1,64 @@
+% Figure 5.1, the optimality gap at Cbar = 0 and its position in the window of
+% (2.5).
+% (a) fig8_window.csv: 5th, 50th, 95th percentiles of Delta over instances;
+%     fig6_curves.csv: 4 rbar_eps, the gap level of Corollary 3.4.
+% (b) fig8_window.csv: the same percentiles of Delta / dist_inf, inside the
+%     deterministic interval [hmin, hedge] = [4, 2n] of (2.5).
+\begin{tikzpicture}[font=\figfont, baseline=(current axis.south)]
+  \begin{axis}[
+      paper axis, naxis, xmode=log,
+      width=6.2cm, height=5cm,
+      ymode=log, ymin=8e-5, ymax=3,
+      ytick={1e-4,1e-3,1e-2,1e-1,1},
+      ylabel={optimality gap $\Delta(C)$},
+    ]
+    \addplot[name path=lo, draw=none, forget plot]
+      table[x=n, y=delta_q05] {\figdata/fig8_window.csv};
+    \addplot[name path=hi, draw=none, forget plot]
+      table[x=n, y=delta_q95] {\figdata/fig8_window.csv};
+    \addplot[simblue, fill opacity=0.25, draw=none, forget plot]
+      fill between[of=lo and hi];
+    \addplot[simblue, line width=1.1pt]
+      table[x=n, y=delta_q50] {\figdata/fig8_window.csv};
+    \addplot[black, line width=1.4pt]
+      table[x=n, y expr=4*\thisrow{guarantee}] {\figdata/fig6_curves.csv};
+    \draw[leader, simblue] (axis cs:48,\anchorGapSimY) -- (rel axis cs:0.62,0.88);
+    \node[simblue] at (rel axis cs:0.62,0.93) {simulated, $\Cbar = 0$};
+    \draw[leader] (axis cs:16,\anchorGapGuarY) -- (rel axis cs:0.28,0.22);
+    \node at (rel axis cs:0.28,0.16) {95\% guarantee};
+  \end{axis}
+  \node[anchor=north] at ([yshift=-2pt]current axis.below south)
+    {(a) Optimality gap};
+\end{tikzpicture}%
+\hspace{1.3cm}%
+\begin{tikzpicture}[font=\figfont, baseline=(current axis.south)]
+  \begin{axis}[
+      paper axis, naxis, xmode=log,
+      width=6.2cm, height=5cm,
+      ymode=log, ymin=2.4, ymax=520,
+      ytick={4,8,16,32,64,128,256},
+      yticklabels={4,8,16,32,64,128,256},
+      ylabel={$\Delta(C) / \rinf(C)$},
+    ]
+    % The window sits on the background layer: fill between draws on pre main.
+    \addplot[fill=black!7, draw=none, forget plot, on layer=axis background]
+      coordinates {(3.6,4) (230,4) (230,460) (3.6,7.2)} -- cycle;
+    \addplot[black, line width=0.9pt, forget plot] coordinates {(3.6,4) (230,4)};
+    \addplot[black, line width=0.9pt, forget plot] coordinates {(3.6,7.2) (230,460)};
+    \addplot[name path=wlo, draw=none, forget plot]
+      table[x=n, y=ratio_q05] {\figdata/fig8_window.csv};
+    \addplot[name path=whi, draw=none, forget plot]
+      table[x=n, y=ratio_q95] {\figdata/fig8_window.csv};
+    \addplot[simblue, fill opacity=0.25, draw=none, forget plot]
+      fill between[of=wlo and whi];
+    \addplot[simblue, line width=1.1pt]
+      table[x=n, y=ratio_q50] {\figdata/fig8_window.csv};
+    \node[anchor=south east, inner sep=1pt] at (axis cs:150,354) {$2n$};
+    \node[anchor=north east, inner sep=1pt] at (axis cs:200,3.738) {$4$};
+    \draw[leader, simblue] (axis cs:128,\anchorWinSimY) -- (axis cs:128,60);
+    \node[simblue, anchor=south, inner sep=1pt] at (axis cs:128,62.4)
+      {simulated, $\Cbar = 0$};
+  \end{axis}
+  \node[anchor=north] at ([yshift=-2pt]current axis.below south)
+    {(b) Gap-to-radius ratio};
+\end{tikzpicture}
