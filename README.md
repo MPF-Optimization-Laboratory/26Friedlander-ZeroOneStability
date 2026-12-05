@@ -100,10 +100,9 @@ The paper:
 
 This repository (formalization, code and data): use the metadata in
 `CITATION.cff`, or GitHub's "Cite this repository" button.
-Release v1.0.0 is archived on Zenodo as
-[doi:10.5281/zenodo.24851697](https://doi.org/10.5281/zenodo.24851697);
+Each release is archived on Zenodo;
 [doi:10.5281/zenodo.24851696](https://doi.org/10.5281/zenodo.24851696)
-resolves to the latest release.
+resolves to the latest one.
 
 
 

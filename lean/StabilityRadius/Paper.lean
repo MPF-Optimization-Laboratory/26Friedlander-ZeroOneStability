@@ -4,7 +4,7 @@ import StabilityRadius.EdgeCone
 /-!
 # Numbered manuscript statements
 
-This is the start-here interface to the ten numbered theorem, lemma and corollary
+This is the start-here interface to the eleven numbered theorem, lemma and corollary
 statements of
 M. P. Friedlander, "Smoothed analysis of stability radii over 0/1 polytopes",
 2026, arXiv:2611.01584. Statement and equation numbers are those of version 2.
@@ -35,7 +35,65 @@ variable {κ : ℕ → Type} [∀ n, Fintype (κ n)]
   (Vn : ∀ n, Finset (E (κ n))) [∀ n, IsZeroOne (Vn n)]
 
 /--
-Paper: Lemma 2.1 — Stability radius and distance to non-uniqueness, part (i).
+Paper: Lemma 2.1 — Hamming identities, the display and its consequence.
+Displays: (2.1).
+
+For vertices v and w and a point x of the polytope, the squared Euclidean
+distance from v to w is their Hamming distance, the one-norm of x - v is twice
+the inner product of z - v with x - v, and the squared distance from v to z is
+rho squared. In particular, the inner product of z - v with w - v is half the
+Hamming distance.
+
+Lean interpretation: `hamming v w` is by definition the one-norm of v - w, so the first
+conjunct is the first identity. `center V` is z and `rho2 V` is rho squared.
+Cited inputs: none.
+Proof: `StabilityRadius.norm_sub_sq_eq_hamming`, `StabilityRadius.l1_sub_eq_two_inner`,
+`StabilityRadius.norm_sub_center_sq` and `StabilityRadius.inner_center_sub` in `Basic.lean`.
+-/
+theorem lem_hamming_identities {v w x : E ι} (hv : v ∈ V) (hw : w ∈ V) (hx : x ∈ P V) :
+    ‖v - w‖ ^ 2 = hamming v w ∧ l1 (x - v) = 2 * ⟪center V - v, x - v⟫ ∧
+      ‖v - center V‖ ^ 2 = rho2 V ∧ ⟪center V - v, w - v⟫ = hamming v w / 2 :=
+  ⟨norm_sub_sq_eq_hamming hv hw, l1_sub_eq_two_inner hx hv, norm_sub_center_sq hv,
+    inner_center_sub hv hw⟩
+
+/--
+Paper: Lemma 2.1 — Hamming identities, equidistant points and the smallest sphere.
+Displays: none.
+
+A point y is equidistant from all vertices exactly when it lies in z + L-perp.
+The point z is the center of the smallest sphere through every vertex, and rho
+is its radius.
+
+Lean interpretation: membership in z + L-perp is `y - center V ∈ (L V)ᗮ`. The second
+conjunct takes any sphere through every vertex, with center y and radius r: its radius
+is at least rho, with equality only when y is z. The sphere of radius rho about z
+passes through every vertex by the third identity of `lem_hamming_identities`.
+Cited inputs: none.
+Proof: `StabilityRadius.sub_center_mem_orth_of_equidistant` and
+`StabilityRadius.norm_sub_sq_of_sub_center_mem_orth` in `Basic.lean`.
+-/
+theorem lem_hamming_identities_sphere (y : E ι) :
+    ((∀ v ∈ V, ∀ w ∈ V, ‖v - y‖ = ‖w - y‖) ↔ y - center V ∈ (L V)ᗮ) ∧
+      ∀ r : ℝ, (∀ v ∈ V, ‖v - y‖ = r) →
+        rho2 V ≤ r ^ 2 ∧ (r ^ 2 = rho2 V → y = center V) := by
+  have hiff : (∀ v ∈ V, ∀ w ∈ V, ‖v - y‖ = ‖w - y‖) ↔ y - center V ∈ (L V)ᗮ := by
+    refine ⟨sub_center_mem_orth_of_equidistant, fun hy v hv w hw => ?_⟩
+    have a := norm_sub_sq_of_sub_center_mem_orth hv hy
+    have b := norm_sub_sq_of_sub_center_mem_orth hw hy
+    exact (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 (a.trans b.symm)
+  refine ⟨hiff, fun r hr => ?_⟩
+  have hy : y - center V ∈ (L V)ᗮ :=
+    hiff.1 fun v hv w hw => (hr v hv).trans (hr w hw).symm
+  obtain ⟨v, hv⟩ : V.Nonempty :=
+    Finset.card_pos.1 (lt_of_lt_of_le two_pos (IsZeroOne.two_le_card (V := V)))
+  have h := norm_sub_sq_of_sub_center_mem_orth hv hy
+  rw [hr v hv] at h
+  refine ⟨by rw [h]; exact le_add_of_nonneg_right (sq_nonneg _), fun he => ?_⟩
+  have h0 : ‖y - center V‖ ^ 2 = 0 := by linarith
+  exact sub_eq_zero.1 (norm_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 h0))
+
+/--
+Paper: Lemma 2.2 — Stability radius and distance to non-uniqueness, part (i).
 Displays: (2.2).
 
 For a unique optimum v, the distance to ties is the minimum excess cost
@@ -52,7 +110,7 @@ theorem lem_nonuniqueness_distance_formula {p : ℝ≥0∞} (hp : 1 ≤ p) {c v 
   distP_eq_minRatio hp hv
 
 /--
-Paper: Lemma 2.1 — Stability radius and distance to non-uniqueness, part (i).
+Paper: Lemma 2.2 — Stability radius and distance to non-uniqueness, part (i).
 Displays: (2.2).
 
 The distance is the largest closed-ball radius preserving optimality.
@@ -71,7 +129,7 @@ theorem lem_nonuniqueness_distance_radius {p : ℝ≥0∞} (hp : 1 ≤ p) {c v :
   ⟨distP_isGreatest hp hv, fun _ he => isUniqueOpt_add_of_pnorm_lt hp hv he⟩
 
 /--
-Paper: Lemma 2.1 — Stability radius and distance to non-uniqueness, part (ii).
+Paper: Lemma 2.2 — Stability radius and distance to non-uniqueness, part (ii).
 Displays: (2.3).
 
 The stability radius is both the all-vertex and the adjacent-vertex minimum
@@ -90,7 +148,7 @@ theorem lem_nonuniqueness_distance_adjacent {c v : E ι} (hv : IsUniqueOpt V c v
   ⟨rinf_isLeast_ratios hv, rinf_isLeast_adjacent_ratios (edgeCone_of_isZeroOne V) hv⟩
 
 /--
-Paper: Lemma 2.1 — Stability radius and distance to non-uniqueness, part (ii).
+Paper: Lemma 2.2 — Stability radius and distance to non-uniqueness, part (ii).
 Displays: (2.4).
 
 The stability radius is the largest alpha such that the excess cost over v
@@ -105,7 +163,7 @@ theorem lem_nonuniqueness_distance_weakSharp {c v : E ι} (hv : IsUniqueOpt V c 
   rinf_isGreatest_weakSharp hv
 
 /--
-Paper: Corollary 2.2 — Gap and radius.
+Paper: Corollary 2.3 — Gap and radius.
 Displays: (2.5).
 
 The gap lies between the stability radius times the least vertex Hamming
@@ -122,7 +180,7 @@ theorem cor_gap_radius (c : E ι) :
   ⟨hmin_mul_rinf_le_gap c, gap_le_hedge_mul_rinf (edgeCone_of_isZeroOne V) c⟩
 
 /--
-Paper: Lemma 2.3 — Radius regions and quadratic exactness.
+Paper: Lemma 2.4 — Radius regions and quadratic exactness.
 Displays: none (uses (2.6)).
 
 For positive alpha and a vertex v, radius at least alpha with v optimal,

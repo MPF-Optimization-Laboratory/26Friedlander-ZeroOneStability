@@ -32,23 +32,23 @@ class IsZeroOne (V : Finset (E ι)) : Prop where
 /-! ### Norms -/
 
 /--
-Paper: Lemma 2.1.
+Paper: Lemma 2.2.
 The `ℓ¹` norm. -/
 def l1 (x : E ι) : ℝ := ∑ i, |x i|
 
 /--
-Paper: Lemma 2.1.
+Paper: Lemma 2.2.
 The `ℓ^∞` norm `max_i |x_i|` (zero when `ι` is empty). -/
 def linf (x : E ι) : ℝ := ⨆ i, |x i|
 
 /--
-Paper: Lemma 2.1.
+Paper: Lemma 2.2.
 The `ℓ^p` norm for `p ∈ (0, ∞]`; for `1 ≤ p` it is the norm of `PiLp p`. -/
 def pnorm (p : ℝ≥0∞) (x : E ι) : ℝ :=
   if p = ∞ then linf x else (∑ i, |x i| ^ p.toReal) ^ (1 / p.toReal)
 
 /--
-Paper: Lemma 2.1.
+Paper: Lemma 2.2.
 The exponent `1/q = 1 - 1/p` of the conjugate exponent `q` of `p`
 (`1/p + 1/q = 1`). It is `1` at `p = ∞` and `0` at `p = 1`. -/
 def dualExp (p : ℝ≥0∞) : ℝ := 1 - (p⁻¹).toReal
@@ -73,7 +73,7 @@ The optimality cone `𝒩_v = {c : ⟪c, w - v⟫ ≥ 0 for all w ∈ V}`. -/
 def cone (v : E ι) : Set (E ι) := {c | ∀ w ∈ V, 0 ≤ ⟪c, w - v⟫}
 
 /--
-Paper: Lemma 2.1.
+Paper: Lemma 2.2.
 `Σ`: the set of costs with more than one optimal vertex. -/
 def nonUnique : Set (E ι) := {c | ∃ v w, v ≠ w ∧ IsOpt V c v ∧ IsOpt V c w}
 
@@ -83,17 +83,17 @@ Paper: Section 2.1.
 def IsUniqueOpt (c v : E ι) : Prop := IsOpt V c v ∧ ∀ w, IsOpt V c w → w = v
 
 /--
-Paper: Lemma 2.1.
+Paper: Lemma 2.2.
 Distance in the `p`-norm from `c` to a set `S`: `inf {‖e‖_p : c + e ∈ S}`. -/
 def distTo (p : ℝ≥0∞) (S : Set (E ι)) (c : E ι) : ℝ := sInf (pnorm p '' {e | c + e ∈ S})
 
 /--
-Paper: Lemma 2.1.
+Paper: Lemma 2.2.
 The distance to non-uniqueness `dist_p(c) = dist_p(c, Σ)`. -/
 def distP (p : ℝ≥0∞) (c : E ι) : ℝ := distTo p (nonUnique V) c
 
 /--
-Paper: Lemma 2.1.
+Paper: Lemma 2.2.
 The `ℓ^∞` stability radius `dist_∞(c)`. -/
 def rinf (c : E ι) : ℝ := distP V ∞ c
 
@@ -104,7 +104,7 @@ def vstar (c : E ι) : E ι :=
   if h : V.Nonempty then (V.exists_min_image (fun v => ⟪c, v⟫) h).choose else 0
 
 /--
-Paper: Corollary 2.2.
+Paper: Corollary 2.3.
 The optimality gap `Δ(c) = min_{v ≠ v⋆} (c_v - c_{v⋆})` (zero on `Σ`). -/
 def gap (c : E ι) : ℝ :=
   if h : (V.erase (vstar V c)).Nonempty then
@@ -449,7 +449,7 @@ lemma rho_sq : rho V ^ 2 = rho2 V := by
 
 omit [DecidableEq ι] in
 /--
-Paper: (2.1).
+Paper: Lemma 2.1.
 The points equidistant from all vertices form `z + L^⊥`, and `z` is the closest
 one to the vertices, so `ρ` is the radius of the smallest sphere through `V`. -/
 lemma norm_sub_sq_of_sub_center_mem_orth {y v : E ι} (hv : v ∈ V)

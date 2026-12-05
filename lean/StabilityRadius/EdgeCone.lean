@@ -5,7 +5,7 @@ import StabilityRadius.Basic
 
 Proves `adjacent_of_nearest`, adjacency lifting and `edgeCone_of_isZeroOne`.
 The functional dual form of the edge-cone property suffices for the adjacent
-minimum in Lemma 2.1 and the upper gap-radius bound.
+minimum in Lemma 2.2 and the upper gap-radius bound.
 The induction uses exposed faces and Hamming-nearest neighbors.
 -/
 open scoped RealInnerProductSpace
@@ -18,12 +18,12 @@ namespace StabilityRadius
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /--
-Paper: Lemma 2.1.
+Paper: Lemma 2.2.
 A finite set of 0/1 vectors (no cardinality condition). -/
 def Binary (V : Finset (E ι)) : Prop := ∀ v ∈ V, ∀ i, v i = 0 ∨ v i = 1
 
 /--
-Paper: Lemma 2.1.
+Paper: Lemma 2.2.
 The cost `∑_{i ∈ S} (1 - 2 v_i) e_i`. -/
 def bS (v : E ι) (S : Finset ι) : E ι := WithLp.toLp 2 (fun i => if i ∈ S then 1 - 2 * v i else 0)
 
@@ -65,7 +65,7 @@ lemma one_le_hamming_of_binary {v w : E ι} (hv : ∀ i, v i = 0 ∨ v i = 1)
 
 omit [DecidableEq ι] in
 /--
-Paper: Lemma 2.1.
+Paper: Lemma 2.2.
 (1) A Hamming-nearest vertex is adjacent. -/
 lemma adjacent_of_nearest {V : Finset (E ι)} (hB : Binary V) {v u : E ι} (hv : v ∈ V)
     (hu : u ∈ V) (hne : u ≠ v) (hmin : ∀ y ∈ V, y ≠ v → hamming v u ≤ hamming v y) :
@@ -161,7 +161,7 @@ lemma adjacent_of_nearest {V : Finset (E ι)} (hB : Binary V) {v u : E ι} (hv :
 open Classical in
 omit [DecidableEq ι] in
 /--
-Paper: Lemma 2.1.
+Paper: Lemma 2.2.
 Adjacency in an exposed face lifts to `V`. -/
 lemma adjacent_lift {V : Finset (E ι)} (b : E ι) {v w : E ι}
     (h : Adjacent (V.filter fun x => IsOpt V b x) v w) : Adjacent V v w := by
@@ -244,7 +244,7 @@ lemma adjacent_lift {V : Finset (E ι)} (b : E ι) {v w : E ι}
 
 omit [DecidableEq ι] in
 /--
-Paper: Lemma 2.1.
+Paper: Lemma 2.2.
 (2) The edge-cone property for binary sets, by strong induction on `|V|`. -/
 theorem edgeCone_binary : ∀ (N : ℕ) (V : Finset (E ι)), V.card ≤ N → Binary V →
     ∀ v ∈ V, ∀ ℓ : E ι, (∀ w, Adjacent V v w → 0 ≤ ⟪ℓ, w - v⟫) → ∀ x ∈ V, 0 ≤ ⟪ℓ, x - v⟫ := by
@@ -333,7 +333,7 @@ theorem edgeCone_binary : ∀ (N : ℕ) (V : Finset (E ι)), V.card ≤ N → Bi
 
 omit [DecidableEq ι] in
 /--
-Paper: Lemma 2.1.
+Paper: Lemma 2.2.
 The edge-cone property holds for every 0/1 set. -/
 theorem edgeCone_of_isZeroOne (V : Finset (E ι)) [hV : IsZeroOne V] : EdgeCone V :=
   open scoped Classical in

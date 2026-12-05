@@ -26,13 +26,13 @@ def minRatio (p : ℝ≥0∞) (c v : E ι) : ℝ :=
   else 0
 
 /--
-Paper: Lemma 2.1.
+Paper: Lemma 2.2.
 The largest Hamming distance between two vertices. -/
 def hmax : ℝ :=
   if h : V.offDiag.Nonempty then V.offDiag.sup' h (fun p => hamming p.1 p.2) else 0
 
 /--
-Paper: Lemma 2.1.
+Paper: Lemma 2.2.
 The optimal value `c ↦ min_{v ∈ V} c_v`. -/
 def optValue (c : E ι) : ℝ :=
   if h : V.Nonempty then V.inf' h (fun v => ⟪c, v⟫) else 0
@@ -185,7 +185,7 @@ lemma dualExp_eq {p : ℝ≥0∞} : dualExp p = 1 - (p.toReal)⁻¹ := by
 
 omit [DecidableEq ι] in
 /--
-Paper: Lemma 2.1.
+Paper: Lemma 2.2.
 Hölder's inequality for `a = w - v`, whose entries lie in `{0, ±1}`:
 `∑ |e_i| |a_i| ≤ ‖e‖_p h(w, v)^{1/q}`. -/
 lemma sum_abs_mul_le {p : ℝ≥0∞} (hp : 1 ≤ p) {v w : E ι} (hv : v ∈ V) (hw : w ∈ V)
@@ -229,7 +229,7 @@ lemma neg_le_inner_sub {p : ℝ≥0∞} (hp : 1 ≤ p) {v w : E ι} (hv : v ∈ 
 
 omit [DecidableEq ι] in
 /--
-Paper: Lemma 2.1.
+Paper: Lemma 2.2.
 `‖t (w - v)‖_p = t h(w, v)^{1/p}` for distinct vertices and `t ≥ 0`. -/
 lemma pnorm_smul_sub {p : ℝ≥0∞} (hp : 1 ≤ p) {v w : E ι} (hv : v ∈ V) (hw : w ∈ V)
     (hne : w ≠ v) {t : ℝ} (ht : 0 ≤ t) :
@@ -351,7 +351,7 @@ lemma isUniqueOpt_of_forall_pos {c v : E ι} (hvV : v ∈ V)
 
 omit [DecidableEq ι] in
 /--
-Paper: Lemma 2.1.
+Paper: Lemma 2.2.
 The Hölder step: `⟪c + e, w - v⟫ ≥ (c_w - c_v) - ‖e‖_p h(w,v)^{1/q}`. -/
 lemma inner_add_sub_ge {p : ℝ≥0∞} (hp : 1 ≤ p) {c v w : E ι} (hv : v ∈ V) (hw : w ∈ V)
     (e : E ι) :
@@ -385,7 +385,7 @@ lemma inner_add_nonneg_of_le {p : ℝ≥0∞} (hp : 1 ≤ p) {c v : E ι} (hvV :
 
 omit [DecidableEq ι] in
 /--
-Paper: Lemma 2.1.
+Paper: Lemma 2.2.
 The extremal perturbations `e = λ (g_{w₀}/s) (v - w₀)` along an attaining `w₀`. -/
 lemma exists_extremal {p : ℝ≥0∞} (hp : 1 ≤ p) {c v : E ι} (hv : IsUniqueOpt V c v) :
     ∃ w₀ ∈ V, w₀ ≠ v ∧ ∀ l : ℝ, 0 ≤ l → ∃ e, pnorm p e = l * minRatio V p c v ∧
@@ -410,7 +410,7 @@ lemma exists_extremal {p : ℝ≥0∞} (hp : 1 ≤ p) {c v : E ι} (hv : IsUniqu
     field_simp
     ring
 
-/-! ### Lemma 2.1 -/
+/-! ### Lemma 2.2 -/
 
 omit [DecidableEq ι] in
 lemma minRatio_le_of_mem_nonUnique {p : ℝ≥0∞} (hp : 1 ≤ p) {c v : E ι}
@@ -453,7 +453,7 @@ theorem distP_eq_minRatio {p : ℝ≥0∞} (hp : 1 ≤ p) {c v : E ι} (hv : IsU
 
 omit [DecidableEq ι] in
 /--
-Paper: Lemma 2.1.
+Paper: Lemma 2.2.
 `v⋆` stays optimal for every `c + e` with `‖e‖_p ≤ dist_p(c)`. -/
 theorem isOpt_add_of_pnorm_le {p : ℝ≥0∞} (hp : 1 ≤ p) {c v : E ι} (hv : IsUniqueOpt V c v)
     {e : E ι} (he : pnorm p e ≤ distP V p c) : IsOpt V (c + e) v := by
@@ -463,7 +463,7 @@ theorem isOpt_add_of_pnorm_le {p : ℝ≥0∞} (hp : 1 ≤ p) {c v : E ι} (hv :
 
 omit [DecidableEq ι] in
 /--
-Paper: Lemma 2.1.
+Paper: Lemma 2.2.
 Every `c + e` with `‖e‖_p < dist_p(c)` has unique optimum `v⋆`. -/
 theorem isUniqueOpt_add_of_pnorm_lt {p : ℝ≥0∞} (hp : 1 ≤ p) {c v : E ι}
     (hv : IsUniqueOpt V c v) {e : E ι} (he : pnorm p e < distP V p c) :
@@ -474,7 +474,7 @@ theorem isUniqueOpt_add_of_pnorm_lt {p : ℝ≥0∞} (hp : 1 ≤ p) {c v : E ι}
 
 omit [DecidableEq ι] in
 /--
-Paper: Lemma 2.1.
+Paper: Lemma 2.2.
 `dist_p(c)` is the largest `r` for which `v⋆` is optimal for every `c + e` with
 `‖e‖_p ≤ r`. At `p = ∞` this identifies the classical stability radius with `dist_∞(c)`. -/
 theorem distP_isGreatest {p : ℝ≥0∞} (hp : 1 ≤ p) {c v : E ι} (hv : IsUniqueOpt V c v) :
@@ -520,8 +520,8 @@ theorem rinf_exists_attaining {c v : E ι} (hv : IsUniqueOpt V c v) :
 
 omit [DecidableEq ι] in
 /--
-Paper: Lemma 2.1.
-Lemma 2.1, `p = ∞`: the minimum is attained at a vertex adjacent
+Paper: Lemma 2.2.
+Lemma 2.2, `p = ∞`: the minimum is attained at a vertex adjacent
 to `v⋆` (needs the locally proved edge-cone interface). -/
 theorem rinf_attained_adjacent (hEC : EdgeCone V) {c v : E ι}
     (hv : IsUniqueOpt V c v) :
@@ -606,8 +606,8 @@ theorem rinf_isLeast_adjacent_ratios (hEC : EdgeCone V) {c v : E ι}
 
 omit [DecidableEq ι] in
 /--
-Paper: Lemma 2.1.
-Lemma 2.1, `p = ∞`: `dist_∞(c)` is the largest `α` with
+Paper: Lemma 2.2.
+Lemma 2.2, `p = ∞`: `dist_∞(c)` is the largest `α` with
 `⟪c, x - v⋆⟫ ≥ α ‖x - v⋆‖₁` for every `x ∈ P` (weak sharp minimum). -/
 theorem rinf_isGreatest_weakSharp {c v : E ι} (hv : IsUniqueOpt V c v) :
     IsGreatest {α : ℝ | ∀ x ∈ convexHull ℝ (V : Set (E ι)), α * l1 (x - v) ≤ ⟪c, x - v⟫}
@@ -710,7 +710,7 @@ theorem optValue_differentiableAt_iff (c : E ι) :
 
 omit [DecidableEq ι] in
 /--
-Paper: Lemma 2.1.
+Paper: Lemma 2.2.
 `dist_∞` is positive exactly off `Σ`. -/
 theorem rinf_pos_iff (c : E ι) : 0 < rinf V c ↔ c ∉ nonUnique V := by
   classical
@@ -797,7 +797,7 @@ theorem gap_le_hedge_mul_rinf (hEC : EdgeCone V) (c : E ι) :
 
 omit [DecidableEq ι] in
 /--
-Paper: Lemma 2.1.
+Paper: Lemma 2.2.
 The weaker bound with the largest Hamming distance, which needs no polytope theory. -/
 theorem gap_le_hmax_mul_rinf (c : E ι) : gap V c ≤ hmax V * rinf V c := by
   classical
@@ -819,7 +819,7 @@ theorem gap_le_hmax_mul_rinf (c : E ι) : gap V c ≤ hmax V * rinf V c := by
 
 omit [DecidableEq ι] in
 /--
-Paper: Lemma 2.1.
+Paper: Lemma 2.2.
 `dist_∞` is `1`-Lipschitz for the sup norm, hence continuous. -/
 theorem continuous_rinf : Continuous (rinf V) := by
   classical

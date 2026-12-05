@@ -755,7 +755,7 @@ lemma cor_prob_scaled_eq (cbar : E ι) {σ b x : ℝ} (hσ : 0 < σ) (hb : 0 < b
 
 omit [DecidableEq ι] in
 /--
-Paper: Corollary 2.2.
+Paper: Corollary 2.3.
 Positive-radius gap/radius ratios lie between the two Hamming parameters. -/
 theorem gap_div_radius_bounds (hEC : EdgeCone V) {c : E ι} (hc : 0 < rinf V c) :
     hmin V ≤ gap V c / rinf V c ∧ gap V c / rinf V c ≤ hedge V :=

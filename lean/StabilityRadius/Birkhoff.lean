@@ -307,7 +307,7 @@ lemma hamming_one_finRotate :
   rw [this]; simp
 
 /--
-Paper: Corollary 2.2.
+Paper: Corollary 2.3.
 The largest Hamming distance is `2n`. -/
 theorem hmax_perms : hmax (perms n) = 2 * n := by
   have hpair : (permMat 1, permMat (finRotate n)) ∈ (perms n).offDiag := by

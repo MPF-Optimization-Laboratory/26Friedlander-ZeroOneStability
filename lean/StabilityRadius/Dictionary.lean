@@ -67,28 +67,28 @@ Optimality cone `𝒩_v = {c : ⟪c, w - v⟫ ≥ 0 for all w ∈ V}`. -/
 theorem optimality_cone : cone V v = {c | ∀ w ∈ V, 0 ≤ ⟪c, w - v⟫} := rfl
 
 /--
-Paper: Lemma 2.1.
+Paper: Lemma 2.2.
 `Σ`, the costs with multiple optimal vertices. -/
 theorem nonuniqueness : nonUnique V = {c | ∃ v w, v ≠ w ∧ IsOpt V c v ∧ IsOpt V c w} := rfl
 
 /--
-Paper: Lemma 2.1.
+Paper: Lemma 2.2.
 Distance to non-uniqueness `dist_p(c) = dist_p(c, Σ) = inf {‖e‖_p : c + e ∈ Σ}`. -/
 theorem distance : distP V p c = sInf (pnorm p '' {e | c + e ∈ nonUnique V}) := rfl
 
 /--
-Paper: Lemma 2.1.
+Paper: Lemma 2.2.
 The `ℓ^p` norm (`ℓ^∞` at `p = ∞`). -/
 theorem pnorm_definition :
     pnorm p c = if p = ∞ then ⨆ i, |c i| else (∑ i, |c i| ^ p.toReal) ^ (1 / p.toReal) := rfl
 
 /--
-Paper: Lemma 2.1.
+Paper: Lemma 2.2.
 `1/q = 1 - 1/p` for the conjugate exponent `q`. -/
 theorem conjugate_exponent : dualExp p = 1 - (p⁻¹).toReal := rfl
 
 /--
-Paper: Lemma 2.1.
+Paper: Lemma 2.2.
 The stability radius `dist_∞(c)`. -/
 theorem stability_radius : rinf V c = distP V ∞ c := rfl
 
@@ -98,7 +98,7 @@ Hamming distance `h(v, w) = ‖v - w‖₁`. -/
 theorem hamming_distance : hamming v w = ∑ i, |(v - w) i| := rfl
 
 /--
-Paper: Corollary 2.2.
+Paper: Corollary 2.3.
 Optimality gap `Δ(c) = min_{w ≠ v⋆} (c_w - c_{v⋆})`, `v⋆ = vstar V c` a chosen optimal
 vertex (`vstar_isOpt`); `Δ = 0` on `Σ`. -/
 theorem optimality_gap : gap V c = if h : (V.erase (vstar V c)).Nonempty then
@@ -229,7 +229,7 @@ theorem safe_exponent (t : ℝ) :
     safeExponent V t = 2 * t * B V + (t * B V) ^ 2 / Real.log V.card := rfl
 
 /--
-Paper: Lemma 2.1.
+Paper: Lemma 2.2.
 The finite minimum used in (2.2). -/
 theorem minimum_ratio : minRatio V p c v = if h : (V.erase v).Nonempty then
     (V.erase v).inf' h (fun w => (⟪c, w⟫ - ⟪c, v⟫) / hamming w v ^ dualExp p) else 0 := rfl

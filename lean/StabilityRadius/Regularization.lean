@@ -18,17 +18,17 @@ namespace StabilityRadius
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] (V : Finset (E ι))
 
 /--
-Paper: Lemma 2.3.
+Paper: Lemma 2.4.
 `P = conv V`. -/
 abbrev P : Set (E ι) := convexHull ℝ (V : Set (E ι))
 
 /--
-Paper: Lemma 2.3.
+Paper: Lemma 2.4.
 The translate `𝒩_v + s = {c : c - s ∈ 𝒩_v}`. -/
 def shiftCone (v s : E ι) : Set (E ι) := {c | c - s ∈ cone V v}
 
 /--
-Paper: Lemma 2.3.
+Paper: Lemma 2.4.
 `v` is the (unique) solution of `min_{x ∈ S} f x`. -/
 def IsSolution (f : E ι → ℝ) (S : Set (E ι)) (v : E ι) : Prop :=
   v ∈ S ∧ ∀ x ∈ S, x ≠ v → f v < f x
@@ -50,7 +50,7 @@ lemma convex_inner_ge (a : E ι) (r : ℝ) : Convex ℝ {x : E ι | r ≤ ⟪a, 
 
 omit [DecidableEq ι] [IsZeroOne V] in
 /--
-Paper: Lemma 2.3.
+Paper: Lemma 2.4.
 A lower bound for `⟪a, ·⟫` on `V` holds on `P = conv V`. -/
 lemma le_inner_of_mem_P {a : E ι} {r : ℝ} (h : ∀ w ∈ V, r ≤ ⟪a, w⟫) {x : E ι}
     (hx : x ∈ P V) : r ≤ ⟪a, x⟫ :=
@@ -59,7 +59,7 @@ lemma le_inner_of_mem_P {a : E ι} {r : ℝ} (h : ∀ w ∈ V, r ≤ ⟪a, w⟫)
 omit [IsZeroOne V] in
 omit [DecidableEq ι] in
 /--
-Paper: Lemma 2.3.
+Paper: Lemma 2.4.
 `f(x) - f(v) = ⟪c - s_v, x - v⟫ + u ‖x - v‖²` for the objective with `μ = 2u`. -/
 lemma regObj_sub (c y : E ι) (u : ℝ) (v x : E ι) :
     regObj c y (2 * u) x - regObj c y (2 * u) v =
@@ -73,7 +73,7 @@ lemma regObj_sub (c y : E ι) (u : ℝ) (v x : E ι) :
 
 omit [DecidableEq ι] in
 /--
-Paper: Lemma 2.3.
+Paper: Lemma 2.4.
 `⟪s_v, w - v⟫ = u h(v, w)`. -/
 lemma inner_shift {u : ℝ} {v w : E ι} (hv : v ∈ V) (hw : w ∈ V) :
     ⟪(2 * u) • (center V - v), w - v⟫ = u * hamming v w := by
@@ -101,7 +101,7 @@ theorem optValue_isLeast_convexHull (c : E ι) :
 
 omit [DecidableEq ι] in
 /--
-Paper: Lemma 2.3.
+Paper: Lemma 2.4.
 A base cost is neutral (`c̄ ∈ L^⊥`) iff every vertex has the same base cost. -/
 theorem mem_orth_iff_equal_vertex_costs (c : E ι) :
     c ∈ (L V)ᗮ ↔ ∀ v ∈ V, ∀ w ∈ V, ⟪c, v⟫ = ⟪c, w⟫ := by
@@ -125,7 +125,7 @@ theorem mem_orth_iff_equal_vertex_costs (c : E ι) :
 
 omit [DecidableEq ι] in
 /--
-Paper: Lemma 2.3.
+Paper: Lemma 2.4.
 Adding a vector of `L^⊥` changes no cost difference, hence not `dist_∞`. -/
 theorem rinf_add_orth {ℓ : E ι} (hℓ : ℓ ∈ (L V)ᗮ) (c : E ι) : rinf V (ℓ + c) = rinf V c := by
   classical
@@ -142,12 +142,12 @@ theorem rinf_add_orth {ℓ : E ι} (hℓ : ℓ ∈ (L V)ᗮ) (c : E ι) : rinf V
     intro x; simp only [nonUnique, Set.mem_ofPred_eq, key]
   simp only [rinf, distP, distTo, add_assoc, hS]
 
-/-! ### Lemma 2.3 -/
+/-! ### Lemma 2.4 -/
 
 omit [DecidableEq ι] in
 /--
-Paper: Lemma 2.3.
-Lemma 2.3: for `u > 0` and `v ∈ V`, the following are equivalent:
+Paper: Lemma 2.4.
+Lemma 2.4: for `u > 0` and `v ∈ V`, the following are equivalent:
 (a) `v` is optimal for `c` and `dist_∞(c) ≥ u`;
 (b) `c ∈ 𝒩_v + 2u(z - v)`;
 (c) `v` is the solution of (2.6) with `μ = 2u`. -/
@@ -240,8 +240,8 @@ theorem margin_forms {u : ℝ} (hu : 0 < u) {v : E ι} (hv : v ∈ V) (c : E ι)
 
 omit [DecidableEq ι] in
 /--
-Paper: Lemma 2.3.
-Lemma 2.3, final assertion: in that case `v` is the unique optimal vertex. -/
+Paper: Lemma 2.4.
+Lemma 2.4, final assertion: in that case `v` is the unique optimal vertex. -/
 theorem margin_forms_unique {u : ℝ} (hu : 0 < u) {v c : E ι}
     (h : IsOpt V c v ∧ u ≤ rinf V c) : IsUniqueOpt V c v := by
   classical
@@ -249,7 +249,7 @@ theorem margin_forms_unique {u : ℝ} (hu : 0 < u) {v c : E ι}
 
 omit [DecidableEq ι] in
 /--
-Paper: Lemma 2.3.
+Paper: Lemma 2.4.
 The exactness threshold of quadratic regularization is `2 dist_∞(c)`:
 if `v` is the unique optimum, the regularized problem returns `v` iff `μ ≤ 2 dist_∞(c)`. -/
 theorem regularization_exact_iff {c v : E ι} (hv : IsUniqueOpt V c v) {μ : ℝ} (hμ : 0 < μ) :
@@ -296,7 +296,7 @@ theorem shiftCone_disjoint {u : ℝ} (hu : 0 < u) {v w : E ι} (hv : v ∈ V) (h
 
 omit [DecidableEq ι] in
 /--
-Paper: Lemma 2.3.
+Paper: Lemma 2.4.
 The radius event is closed. -/
 theorem isClosed_rinf_superlevel (u : ℝ) : IsClosed {c : E ι | u ≤ rinf V c} := by
   classical
@@ -313,11 +313,11 @@ theorem shift_mem_L_norm {u : ℝ} {v : E ι} (hv : v ∈ V) :
   rw [norm_smul, mul_pow, Real.norm_eq_abs, sq_abs, norm_sub_rev, norm_sub_center_sq hv]
   ring
 
-/-! ### Remark after Lemma 2.3: the center of the regularizer -/
+/-! ### Remark after Lemma 2.4: the center of the regularizer -/
 
 omit [DecidableEq ι] in
 /--
-Paper: Lemma 2.3.
+Paper: Lemma 2.4.
 The center `z` may be replaced by any `y ∈ z + L^⊥`. -/
 theorem isSolution_regObj_center_shift {c y : E ι} (hy : y - center V ∈ (L V)ᗮ) {μ : ℝ}
     (v : E ι) :
@@ -349,7 +349,7 @@ theorem isSolution_regObj_center_shift {c y : E ι} (hy : y - center V ∈ (L V)
 
 omit [DecidableEq ι] in
 /--
-Paper: Lemma 2.3.
+Paper: Lemma 2.4.
 `½𝟙 ∈ z + L^⊥`. -/
 theorem half1_mem_center_add_orth : (half1 : E ι) - center V ∈ (L V)ᗮ := by
   classical
@@ -357,7 +357,7 @@ theorem half1_mem_center_add_orth : (half1 : E ι) - center V ∈ (L V)ᗮ := by
 
 omit [DecidableEq ι] in
 /--
-Paper: Lemma 2.3.
+Paper: Lemma 2.4.
 `0 ∈ z + L^⊥` iff every vertex has the same number of ones. -/
 theorem zero_mem_center_add_orth_iff :
     (0 : E ι) - center V ∈ (L V)ᗮ ↔ ∃ k : ℝ, ∀ v ∈ V, l1 v = k := by

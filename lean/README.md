@@ -1,6 +1,6 @@
 # StabilityRadius
 
-**Start with [Paper.lean](StabilityRadius/Paper.lean).** It states every part of the ten numbered theorem, lemma and corollary statements in M. P. Friedlander, "Smoothed analysis of stability radii over 0/1 polytopes", 2026, [arXiv:2611.01584](https://arxiv.org/abs/2611.01584). Docstrings explain differences in form or generality and identify statements by their numbers in version 2 of that preprint.
+**Start with [Paper.lean](StabilityRadius/Paper.lean).** It states every part of the eleven numbered theorem, lemma and corollary statements in M. P. Friedlander, "Smoothed analysis of stability radii over 0/1 polytopes", 2026, [arXiv:2611.01584](https://arxiv.org/abs/2611.01584). Docstrings explain differences in form or generality and identify statements by their numbers in version 2 of that preprint.
 
 [Dictionary.lean](StabilityRadius/Dictionary.lean) maps notation to Lean definitions and provides checked recaps. [Supplement.lean](StabilityRadius/Supplement.lean) contains selected unnumbered displays and applications. [Cited.lean](StabilityRadius/Cited.lean) inventories the literature inputs supplied as explicit hypotheses.
 
@@ -8,9 +8,10 @@ The declarations below are in `StabilityRadius.Paper`.
 
 | Statement | Title | Lean declarations | Cited hypotheses |
 | --- | --- | --- | --- |
-| Lemma 2.1 | Stability radius and distance to non-uniqueness | `lem_nonuniqueness_distance_formula`, `lem_nonuniqueness_distance_radius`, `lem_nonuniqueness_distance_adjacent`, `lem_nonuniqueness_distance_weakSharp` | none |
-| Corollary 2.2 | Gap and radius | `cor_gap_radius` | none |
-| Lemma 2.3 | Radius regions and quadratic exactness | `lem_margin_forms` | none |
+| Lemma 2.1 | Hamming identities | `lem_hamming_identities`, `lem_hamming_identities_sphere` | none |
+| Lemma 2.2 | Stability radius and distance to non-uniqueness | `lem_nonuniqueness_distance_formula`, `lem_nonuniqueness_distance_radius`, `lem_nonuniqueness_distance_adjacent`, `lem_nonuniqueness_distance_weakSharp` | none |
+| Corollary 2.3 | Gap and radius | `cor_gap_radius` | none |
+| Lemma 2.4 | Radius regions and quadratic exactness | `lem_margin_forms` | none |
 | Theorem 3.1 | Uniform lower tail for the stability radius | `thm_probably_exact` | none |
 | Lemma 3.2 | Gaussian radius identity | `lem_margin_identity` | none |
 | Corollary 3.3 | Random base costs and anisotropic noise | `cor_random_base`, `cor_random_base_gaussian` | none |

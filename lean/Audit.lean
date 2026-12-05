@@ -14,6 +14,8 @@ Cited literature results are explicit hypotheses, not axioms.
 Run `lake env lean Audit.lean`; this module is also a default Lake target.
 -/
 
+#print axioms StabilityRadius.Paper.lem_hamming_identities
+#print axioms StabilityRadius.Paper.lem_hamming_identities_sphere
 #print axioms StabilityRadius.Paper.lem_nonuniqueness_distance_formula
 #print axioms StabilityRadius.Paper.lem_nonuniqueness_distance_radius
 #print axioms StabilityRadius.Paper.lem_nonuniqueness_distance_adjacent

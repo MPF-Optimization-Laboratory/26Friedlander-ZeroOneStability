@@ -60,8 +60,8 @@ theorem assignment_gap_radius {n : ℕ} [Fact (2 ≤ n)] (C : E (Sq n)) :
   assignment_cone_distance_bounds C
 
 /--
-Paper: Lemma 2.1.
-Differentiability remark following Lemma 2.1.
+Paper: Lemma 2.2.
+Differentiability remark following Lemma 2.2.
 The exceptional set is precisely the set of nonunique optima. -/
 theorem differentiability_remark (c : E ι) :
     DifferentiableAt ℝ (optValue V) c ↔ c ∉ nonUnique V :=
@@ -84,26 +84,12 @@ theorem assignment_hamming {n : ℕ} [Fact (2 ≤ n)] (π τ : Equiv.Perm (Fin n
   ⟨two_le_rowsDiff, hamming_permMat π τ, hmin_perms, hedge_perms⟩
 
 /--
-Paper: (2.1).
-Display (2.1), including the inner-product consequence. -/
-theorem eq_hamming_identities {v w x : E ι} (hv : v ∈ V) (hw : w ∈ V)
-    (hx : x ∈ P V) :
-    ‖v - w‖ ^ 2 = hamming v w ∧ l1 (x - v) = 2 * ⟪center V - v, x - v⟫ ∧
-      ‖v - center V‖ ^ 2 = rho2 V ∧ ⟪center V - v, w - v⟫ = hamming v w / 2 :=
-  ⟨norm_sub_sq_eq_hamming hv hw, l1_sub_eq_two_inner hx hv, norm_sub_center_sq hv,
-    inner_center_sub hv hw⟩
-
-/--
-Paper: Section 2.1.
-Equidistant-center and smallest-sphere passage in Section 2.1. -/
-theorem smallest_sphere (y : E ι) :
-    ((∀ v ∈ V, ∀ w ∈ V, ‖v - y‖ = ‖w - y‖) ↔ y - center V ∈ (L V)ᗮ) ∧
-      (y - center V ∈ (L V)ᗮ → ∀ v ∈ V, ‖v - y‖ ^ 2 = rho2 V + ‖y - center V‖ ^ 2) := by
-  refine ⟨⟨sub_center_mem_orth_of_equidistant, fun hy v hv w hw => ?_⟩,
-    fun hy v hv => norm_sub_sq_of_sub_center_mem_orth hv hy⟩
-  have a := norm_sub_sq_of_sub_center_mem_orth hv hy
-  have b := norm_sub_sq_of_sub_center_mem_orth hw hy
-  exact (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 (a.trans b.symm)
+Paper: Lemma 2.1.
+The squared distance from a vertex to a point of z + L-perp, from the proof of
+Lemma 2.1. -/
+theorem equidistant_distance {y : E ι} (hy : y - center V ∈ (L V)ᗮ) :
+    ∀ v ∈ V, ‖v - y‖ ^ 2 = rho2 V + ‖y - center V‖ ^ 2 :=
+  fun _ hv => norm_sub_sq_of_sub_center_mem_orth hv hy
 
 /--
 Paper: Section 2.1.
@@ -113,8 +99,8 @@ theorem assignment_center {n : ℕ} [Fact (2 ≤ n)] :
   ⟨center_perms, rho2_perms⟩
 
 /--
-Paper: Lemma 2.3.
-Center replacements following Lemma 2.3: invariance of the regularized
+Paper: Lemma 2.4.
+Center replacements following Lemma 2.4: invariance of the regularized
 solution for centers in z + L-perp, the half-ones center, and the origin criterion. -/
 theorem center_replacements {c y : E ι} (hy : y - center V ∈ (L V)ᗮ) {μ : ℝ} (v : E ι) :
     (IsSolution (regObj c y μ) (P V) v ↔ IsSolution (regObj c (center V) μ) (P V) v) ∧
@@ -124,8 +110,8 @@ theorem center_replacements {c y : E ι} (hy : y - center V ∈ (L V)ᗮ) {μ : 
     zero_mem_center_add_orth_iff⟩
 
 /--
-Paper: Lemma 2.3.
-Assignment regularizer passage following Lemma 2.3. -/
+Paper: Lemma 2.4.
+Assignment regularizer passage following Lemma 2.4. -/
 theorem assignment_uncentered_regularizer {n : ℕ} [Fact (2 ≤ n)]
     {C : E (Sq n)} {μ : ℝ} (v : E (Sq n)) :
     IsSolution (regObj C 0 μ) (P (perms n)) v ↔
