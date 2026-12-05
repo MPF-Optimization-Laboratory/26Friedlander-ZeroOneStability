@@ -19,11 +19,13 @@ keywords:
   - smoothed analysis
   - Lean 4
   - Mathlib
-# TODO: after the first Zenodo release, uncomment with the concept DOI.
-# identifiers:
-#   - type: doi
-#     value: 10.5281/zenodo.XXXXXXX
-#     description: "All versions of this repository (Zenodo concept DOI)"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24851696
+    description: "All versions of this repository (Zenodo concept DOI)"
+  - type: doi
+    value: 10.5281/zenodo.24851697
+    description: "Release v1.0.0"
 preferred-citation:
   type: article
   title: "Smoothed analysis of stability radii over 0/1 polytopes"

@@ -1,6 +1,7 @@
 # Smoothed analysis of stability radii over 0/1 polytopes
 
 [![Lean](https://github.com/MPF-Optimization-Laboratory/26Friedlander-ZeroOneStability/actions/workflows/lean.yml/badge.svg)](https://github.com/MPF-Optimization-Laboratory/26Friedlander-ZeroOneStability/actions/workflows/lean.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24851696.svg)](https://doi.org/10.5281/zenodo.24851696)
 
 This repository accompanies the paper
 
@@ -99,8 +100,10 @@ The paper:
 
 This repository (formalization, code and data): use the metadata in
 `CITATION.cff`, or GitHub's "Cite this repository" button.
-<!-- TODO: after the first Zenodo release, cite the archive by its DOI here:
-[doi:10.5281/zenodo.XXXXXXX](https://doi.org/10.5281/zenodo.XXXXXXX). -->
+Release v1.0.0 is archived on Zenodo as
+[doi:10.5281/zenodo.24851697](https://doi.org/10.5281/zenodo.24851697);
+[doi:10.5281/zenodo.24851696](https://doi.org/10.5281/zenodo.24851696)
+resolves to the latest release.
 
 
 
